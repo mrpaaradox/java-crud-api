@@ -41,13 +41,7 @@ public class StudentController {
 
     @GetMapping("/getAll")
     public ResponseEntity<List<Student>> getAllStudent(){
-        List<Student> studentsList = studentService.getAllStudent();
-
-        if(studentsList.isEmpty()){
-            return ResponseEntity.notFound().build();
-        }
-
-        return  ResponseEntity.ok(studentsList);
+        return ResponseEntity.ok(studentService.getAllStudent());
     }
 
     @PutMapping("/update")

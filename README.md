@@ -60,7 +60,7 @@ The VPS hostname is `v1-api.adityavyas.com`. Use the same paths with its HTTPS b
 | `GET` | `/` | `200` with the health status | |
 | `POST` | `/api/students/create` | `201` with the new student and its generated `id` | |
 | `GET` | `/api/students/get?id={id}` | `200` with one active student | `404` for a missing or soft-deleted student |
-| `GET` | `/api/students/getAll` | `200` with a JSON array of active students | `404` when the list is empty |
+| `GET` | `/api/students/getAll` | `200` with a JSON array of active students, or `[]` when empty | |
 | `PUT` | `/api/students/update?id={id}` | `200` with the updated student | `404` for a missing or soft-deleted student |
 | `PATCH` | `/api/students/delete-soft/{id}` | `200` with `Record Deleted` | `404` for a missing or already soft-deleted student |
 | `DELETE` | `/api/students/delete?id={id}` | `200` with `Record Deleted` | `404` for a missing student |
