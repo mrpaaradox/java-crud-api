@@ -4,7 +4,6 @@ import com.adityavyas.crudSpringBootDemo.dto.CreateStudentRequestDTO;
 import com.adityavyas.crudSpringBootDemo.dto.CreateStudentResponseDTO;
 import com.adityavyas.crudSpringBootDemo.dto.UpdateStudentRequestDTO;
 import com.adityavyas.crudSpringBootDemo.dto.UpdateStudentResponseDTO;
-import com.adityavyas.crudSpringBootDemo.entity.Student;
 import com.adityavyas.crudSpringBootDemo.service.StudentService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -24,7 +23,7 @@ public class StudentController {
     }
 
     // create
-    @PostMapping("/create")
+    @PostMapping
     public ResponseEntity<CreateStudentResponseDTO> createStudent(
             @Valid @RequestBody CreateStudentRequestDTO createStudentRequestDTO){
         CreateStudentResponseDTO createdStudent = studentService.createStudent(createStudentRequestDTO);
@@ -33,59 +32,39 @@ public class StudentController {
                 .body(createdStudent);
     }
 
-    @GetMapping("/get")
-    public ResponseEntity<CreateStudentResponseDTO> getStudent (@RequestParam Long id){
+    @GetMapping("/{id}")
+    public ResponseEntity<CreateStudentResponseDTO> getStudent (@PathVariable("id") Long id){
         CreateStudentResponseDTO studentResponse = studentService.getStudent(id);
-
-        if(studentResponse == null){
-            return ResponseEntity.notFound().build();
-        }
-
         return  ResponseEntity.ok(studentResponse);
     }
 
-    @GetMapping("/getAll")
+    @GetMapping
     public ResponseEntity<List<CreateStudentResponseDTO>> getAllStudent(){
         List<CreateStudentResponseDTO> studentList = studentService.getAllStudent();
-
-        if(studentList.isEmpty()){
-            return ResponseEntity.notFound().build();
-        }
 
         return ResponseEntity.ok(studentList);
     }
 
-    @PutMapping("/update")
-    public ResponseEntity<UpdateStudentResponseDTO> updateStudent (@RequestParam Long id, @RequestBody UpdateStudentRequestDTO studentRequest){
+    @PutMapping("/{id}")
+    public ResponseEntity<UpdateStudentResponseDTO> updateStudent (@PathVariable Long id, @RequestBody UpdateStudentRequestDTO studentRequest){
         UpdateStudentResponseDTO studentResponse = studentService.updateStudent(id, studentRequest);
-
-        if(studentResponse == null){
-            return ResponseEntity.notFound().build();
-        }
 
         return  ResponseEntity.ok(studentResponse);
     }
 
 
     // delete
-    @DeleteMapping("/delete")
-    public ResponseEntity<String> deleteStudent(@RequestParam Long id){
-        Boolean isDeleted = studentService.deleteStudent(id);
-        if(!isDeleted){
-            return ResponseEntity.notFound().build();
-        }
-
-        return ResponseEntity.ok("Record Deleted");
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteStudent(@PathVariable Long id){
+        studentService.deleteStudent(id);
+        return ResponseEntity.noContent().build();
     }
 
     @PatchMapping("/delete-soft/{id}")
     public ResponseEntity<String> deleteStudentSoftly(@PathVariable Long id) {
-        Boolean isDeleted = studentService.deleteStudentSoftly(id);
-        if(!isDeleted){
-            return ResponseEntity.notFound().build();
-        }
+        studentService.deleteStudentSoftly(id);
 
-        return ResponseEntity.ok("Record Deleted");
+        return ResponseEntity.noContent().build();
     }
 
 }
