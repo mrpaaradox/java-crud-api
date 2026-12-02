@@ -35,6 +35,29 @@ The ID goes in the path, not the query string. `GET` and `GET /{id}` only return
 
 For JSON requests, set `Content-Type: application/json`. In Postman, select **Body → raw → JSON** and paste the example.
 
+### Migrating from the old endpoints
+
+The query-param routes were removed. Unknown query parameters are ignored, so an old URL does not fail — it silently hits the wrong handler:
+
+| Old (removed) | New |
+| --- | --- |
+| `POST /api/students/create` | `POST /api/students` |
+| `GET /api/students/get?id={id}` | `GET /api/students/{id}` |
+| `GET /api/students/getAll` | `GET /api/students` |
+| `PUT /api/students/update?id={id}` | `PUT /api/students/{id}` |
+| `DELETE /api/students/delete?id={id}` | `DELETE /api/students/{id}` |
+| `PATCH /api/students/delete-soft/{id}` | `PATCH /api/students/delete-soft/{id}` (unchanged) |
+
+Watch out for this one in particular:
+
+```sh
+# returns the whole list, NOT student 2 - the ?id= is ignored
+curl "https://v1-api.adityavyas.com/api/students?id=2"
+
+# correct
+curl "https://v1-api.adityavyas.com/api/students/2"
+```
+
 ### Create a student
 
 Send `POST /api/students` with this body.
